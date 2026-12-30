@@ -109,7 +109,7 @@ export function Profile() {
       }
 
       await loadProfile();
-    })();
+    })().catch(publishError);
   }, [isLoading, isTokenLoading, loadProfile, profile]);
 
   if (isLoading || isTokenLoading || !profile) {

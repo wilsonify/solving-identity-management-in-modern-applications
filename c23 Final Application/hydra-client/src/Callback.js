@@ -10,7 +10,7 @@ export function Callback() {
         (async () => {
             await auth.handleCallback();
             updateLock(false);
-        })();
+        })().catch((error) => console.error(error));
     }, [auth]);
 
     if (lock) {

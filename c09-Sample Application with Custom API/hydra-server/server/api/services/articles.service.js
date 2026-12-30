@@ -2,6 +2,11 @@ import l from '../../common/logger';
 import Article from '../../models/Article';
 import { ArticleServiceError } from './ArticleServiceError';
 
+function sanitizeLog(value) {
+  return String(value).replace(/[\r\n]/g, ' ');
+}
+
+
 /**
  *
  *  The articles are stored in memory in the following format
@@ -43,7 +48,7 @@ class ArticleService {
     const article =
       version === 'latest'
         ? articles[articles.length - 1]
-        : articles[parseInt(version)];
+        : articles[Number.parseInt(version, 10)];
 
     if (!article) {
       throw new ArticleServiceError(404, 'Article not found');
@@ -74,7 +79,7 @@ class ArticleService {
     l.info(
       `${
         this.constructor.name
-      }.fork(${creatorId}, ${creatorId}, ${baseArticle}, ${updatedData.substr(
+      }.fork(${sanitizeLog(creatorId)}, ${sanitizeLog(creatorId)}, ${baseArticle}, ${updatedData.substr(
         0,
         15
       )}...)`
@@ -97,7 +102,7 @@ class ArticleService {
    */
   create(creatorId, data) {
     l.info(
-      `${this.constructor.name}.create(${creatorId}, ${data.substr(0, 15)}...)`
+      `${this.constructor.name}.create(${sanitizeLog(creatorId)}, ${data.substr(0, 15)}...)`
     );
     const article = Article.new(creatorId, data);
 

@@ -4,7 +4,7 @@ var SERVICE_2 = 'testing_2';
 exports.defineAutoTests = function() {
     var ss, ss_2, handlers;
 
-    if(cordova.platformId === 'android' && parseFloat(device.version) <= 4.3){
+    if(cordova.platformId === 'android' && Number.parseFloat(device.version) <= 4.3){
         describe('cordova-plugin-secure-storage-android-unsupported', function () {
             beforeEach(function () {
                 handlers = {

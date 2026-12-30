@@ -166,7 +166,7 @@ export function ArticleProvider({ children }) {
         }
       }
       await load();
-    })();
+    })().catch(publishError);
   }, [loading, article, articleId, articleVersion, errors, load]);
 
   return (

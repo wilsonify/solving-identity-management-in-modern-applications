@@ -91,7 +91,7 @@ connections:
         - email
         - profile
       client_id: 837557402667-kf0jlmu853os1d8na5n19msv88hv9mbs.apps.googleusercontent.com
-      client_secret: BbjS11lUQiQx7AqLzze0IGj4
+      client_secret: REPLACE_WITH_GOOGLE_OAUTH_CLIENT_SECRET
       allowed_audiences: ''
       contacts: false
       blogger: false

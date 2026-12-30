@@ -1,5 +1,5 @@
-# Use official Nginx image as the base
-FROM nginx:alpine
+# Use unprivileged Nginx image as the base
+FROM nginxinc/nginx-unprivileged:alpine
 
 # Set working directory
 WORKDIR /usr/share/nginx/html
@@ -8,10 +8,13 @@ WORKDIR /usr/share/nginx/html
 RUN rm -rf ./*
 
 # Copy app files into the container
-COPY . .
+COPY index.html manifest.json robots.txt favicon.ico logo192.png logo512.png ./
+COPY css ./css
+COPY js ./js
+COPY vendor ./vendor
 
-# Expose port 80
-EXPOSE 80
+# Expose port 8080
+EXPOSE 8080
 
 # Start nginx in foreground
 CMD ["nginx", "-g", "daemon off;"]

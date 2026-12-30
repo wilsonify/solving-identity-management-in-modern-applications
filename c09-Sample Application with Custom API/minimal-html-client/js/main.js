@@ -6,12 +6,12 @@ if (loginBtn) {
     if (sessionStorage.getItem('access_token')) {
       logout(loginBtn);
     } else {
-      login();
+      login().catch((error) => console.error('[main] Login failed:', error));
     }
   });
 
   // Check for OIDC callback
-  handleCallback(loginBtn);
+  handleCallback(loginBtn).catch((error) => console.error('[main] Callback failed:', error));
 } else {
   console.error('[main] Could not find login button in DOM');
 }

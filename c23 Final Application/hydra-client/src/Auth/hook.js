@@ -35,7 +35,7 @@ export function AuthProvider({ config, children }) {
           updateAuth(new Auth0CordovaWrapper(auth0Cordova, store));
         });
       }
-    })();
+    })().catch((error) => console.error(error));
   }, [config]);
 
   if (!auth) {
@@ -67,7 +67,7 @@ export function useToken(audience, scope) {
     (async () => {
       const token = await auth.getToken(audience, scope);
       updateToken(token);
-    })();
+    })().catch((error) => console.error(error));
   }, [auth, audience, scope]);
 
   return [!token, token];
@@ -94,7 +94,7 @@ export function useUser(audience, scope) {
       } finally {
         updateUserLoading(false);
       }
-    })();
+    })().catch((error) => console.error(error));
   }, [auth, audience, scope, publishError]);
 
   return [isUserLoading, user];

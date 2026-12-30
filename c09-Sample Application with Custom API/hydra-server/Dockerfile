@@ -15,7 +15,7 @@ COPY package*.json ./
 
 # ---- Build stage ----
 FROM base AS build
-RUN npm install
+RUN npm ci --ignore-scripts
 COPY . .
 RUN npm run compile
 RUN npm test
@@ -26,7 +26,7 @@ WORKDIR /usr/src/app
 
 # Only copy necessary files
 COPY package*.json ./
-RUN npm install --omit=dev
+RUN npm ci --omit=dev --ignore-scripts
 
 # Copy built app from build stage
 COPY --from=build /usr/src/app/dist ./dist
@@ -38,6 +38,9 @@ EXPOSE 3000
 
 # Use /readiness endpoint
 HEALTHCHECK --interval=10s --timeout=5s --start-period=5s --retries=3 CMD wget -O - http://localhost:3000/health || exit 1
+
+# Run as the non-root node user
+USER node
 
 # Start in production mode
 CMD ["npm", "start"]

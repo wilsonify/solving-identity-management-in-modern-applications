@@ -30,7 +30,7 @@ export function AuthProvider({ config, children }) {
       setAuth({ userManager, user });
     };
 
-    init();
+    init().catch((error) => console.error(error));
   }, [config]);
 
   if (!auth) {
@@ -65,7 +65,7 @@ export function useToken() {
       } else {
         setToken(user.access_token);
       }
-    })();
+    })().catch((error) => console.error(error));
   }, [user, userManager]);
 
   return [!token, token];

@@ -15,7 +15,7 @@ export async function sha256Base64url(str) {
   const hash = await crypto.subtle.digest('SHA-256', buf);
   const bytes = new Uint8Array(hash);
   return btoa(String.fromCharCode(...bytes))
-    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/==$/, '').replace(/=$/, '');
 }
 
 // PKCE: Generate code verifier and challenge

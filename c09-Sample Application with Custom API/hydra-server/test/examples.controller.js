@@ -24,7 +24,7 @@ const app = new Server().router(app => {
 
   // Get example by ID
   app.get('/api/v1/examples/:id', (req, res) => {
-    const ex = examples.find(e => e.id === parseInt(req.params.id, 10));
+    const ex = examples.find(e => e.id === Number.parseInt(req.params.id, 10));
     if (!ex) return res.status(404).json({ error: 'Not found' });
     res.json(ex);
   });

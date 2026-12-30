@@ -66,7 +66,13 @@ export async function handleCallback(loginBtn) {
       const json = await tokenResponse.json();
       console.debug('[handleCallback] Token response body:', json);
 
-      if (json.access_token && json.id_token) {
+      const tokenPattern = /^[A-Za-z0-9._~+/=-]+$/;
+      if (
+        typeof json.access_token === 'string' &&
+        typeof json.id_token === 'string' &&
+        tokenPattern.test(json.access_token) &&
+        tokenPattern.test(json.id_token)
+      ) {
         sessionStorage.setItem('access_token', json.access_token);
         sessionStorage.setItem('id_token', json.id_token);
         console.debug('[handleCallback] Tokens stored in sessionStorage');

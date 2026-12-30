@@ -49,7 +49,9 @@ class UserService {
     l.info(`${this.constructor.name}.get(${userId})`);
     const token = await this.getAccessToken();
 
-    const res = await fetch(`${this.userInfoEndpoint}?sub=${userId}`, {
+    const res = await fetch(
+      `${this.userInfoEndpoint}?sub=${encodeURIComponent(userId)}`,
+      {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -73,7 +75,7 @@ class UserService {
     const token = await this.getAccessToken();
 
     // Replace with your provider's admin endpoint for updating users
-    const updateEndpoint = `${this.issuer}/admin/users/${userId}`;
+    const updateEndpoint = `${this.issuer}/admin/users/${encodeURIComponent(userId)}`;
 
     const res = await fetch(updateEndpoint, {
       method: 'PATCH',

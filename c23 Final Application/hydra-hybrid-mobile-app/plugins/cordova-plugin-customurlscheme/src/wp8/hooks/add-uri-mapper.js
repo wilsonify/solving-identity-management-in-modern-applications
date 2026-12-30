@@ -30,7 +30,7 @@ module.exports  = function (context) {
             return;
 		}
 
-		var result = data.replace(/^(\s*?)(RootFrame.NavigationFailed\s*?\+=\s*?RootFrame_NavigationFailed;)/gm,
+		var result = data.replace(/^([ \t]*)(RootFrame.NavigationFailed[ \t]*\+=[ \t]*RootFrame_NavigationFailed;)/gm,
 			"$1$2\n\n$1// Assign the URI-mapper class to the application frame\n$1RootFrame.UriMapper = new CompositeUriMapper();");
         
 		fs.writeFile(appXaml, result, 'utf8', function (err) {
@@ -50,11 +50,11 @@ module.exports  = function (context) {
 		}
 
         // first add a line to refer to a new method
-		var result = data.replace(/^(\s*?)(this.CordovaView.Loaded\s*?\+=\s*?CordovaView_Loaded;)/gm,
+		var result = data.replace(/^([ \t]*)(this.CordovaView.Loaded[ \t]*\+=[ \t]*CordovaView_Loaded;)/gm,
 			"$1$2\n\n$1// Wire a handler so we can check for our custom scheme\n$1this.CordovaView.Browser.LoadCompleted += CordovaBrowser_LoadCompleted;");
         
         // now add that new method
-		result = result.replace(/^(\s*?)(\/\/ Constructor)/gm,
+		result = result.replace(/^([ \t]*)(\/\/ Constructor)/gm,
 			"$1void CordovaBrowser_LoadCompleted(object sender, System.Windows.Navigation.NavigationEventArgs e) {\n"+
             "$1\tif (CompositeUriMapper.launchUrl != null) {\n" +
             "$1\t\tstring handleOpenURL = string.Format(\"(function() {{ document.addEventListener('deviceready', function() {{ if (typeof handleOpenURL === 'function') {{ handleOpenURL(\\\"{0}\\\"); }} }}); }})()\", CompositeUriMapper.launchUrl);\n" +
