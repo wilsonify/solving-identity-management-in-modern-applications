@@ -79,10 +79,10 @@ class ArticleService {
     l.info(
       `${
         this.constructor.name
-      }.fork(${sanitizeLog(creatorId)}, ${sanitizeLog(creatorId)}, ${baseArticle}, ${updatedData.substr(
+      }.fork(${sanitizeLog(creatorId)}, ${baseArticle.id}, ${sanitizeLog(updatedData.substr(
         0,
         15
-      )}...)`
+      ))}...)`
     );
 
     const newArticle = Article.fork(creatorId, baseArticle, updatedData);
@@ -102,7 +102,7 @@ class ArticleService {
    */
   create(creatorId, data) {
     l.info(
-      `${this.constructor.name}.create(${sanitizeLog(creatorId)}, ${data.substr(0, 15)}...)`
+      `${this.constructor.name}.create(${sanitizeLog(creatorId)}, ${sanitizeLog(data.substr(0, 15))}...)`
     );
     const article = Article.new(creatorId, data);
 
